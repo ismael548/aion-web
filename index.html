@@ -1,0 +1,553 @@
+<!-- 
+    PROYECTO: AION WEB
+    PARA USAR EN VS CODE:
+    1. Crea un archivo llamado "index.html"
+    2. Pega este código.
+    3. Abre el archivo en tu navegador o usa "Live Server" en VS Code.
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AION | Crecimiento de Negocios</title>
+    <!-- Iconos de Phosphor -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Fuente Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES Y RESET --- */
+        :root {
+            --primary: #0f172a;    /* Azul Oscuro Profundo */
+            --secondary: #1e293b;  /* Azul Grisaceo */
+            --accent: #d97706;     /* Dorado/Bronce para resaltar */
+            --light: #f8fafc;      /* Blanco humo */
+            --white: #ffffff;
+            --text: #334155;
+            --radius: 8px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Open Sans', sans-serif; 
+            background-color: var(--light); 
+            color: var(--text); 
+            line-height: 1.6; 
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; color: var(--primary); }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* --- UTILIDADES --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.9rem;
+        }
+        .btn:hover { background: #b45309; transform: translateY(-2px); }
+        .section-padding { padding: 80px 0; }
+        .text-center { text-align: center; }
+
+        /* --- HEADER --- */
+        header {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo i { color: var(--accent); font-size: 2rem; }
+        
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { font-weight: 600; font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* Mobile Menu Button */
+        .menu-toggle { display: none; font-size: 1.8rem; cursor: pointer; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.8)), url('https://images.unsplash.com/photo-1486406140926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 120px 0;
+            text-align: center;
+        }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 20px; line-height: 1.2; }
+        .hero p { font-size: 1.2rem; max-width: 700px; margin: 0 auto 40px; opacity: 0.9; }
+        
+        /* --- SERVICIOS --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .service-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s;
+            border-bottom: 4px solid transparent;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-bottom: 4px solid var(--accent);
+        }
+        .service-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+        .service-card h3 { margin-bottom: 15px; font-size: 1.4rem; }
+
+        /* --- BLOG / INFO DE NEGOCIOS --- */
+        .blog-section { background-color: #e2e8f0; }
+        .blog-header { margin-bottom: 50px; }
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .blog-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+        }
+        .blog-img {
+            height: 200px;
+            background-color: #cbd5e1;
+            overflow: hidden;
+        }
+        .blog-img img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .blog-card:hover .blog-img img { transform: scale(1.1); }
+        
+        .blog-content { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+        .blog-tag { 
+            background: var(--primary); color: var(--white); 
+            padding: 4px 10px; border-radius: 20px; 
+            font-size: 0.7rem; align-self: flex-start; margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+        .blog-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; line-height: 1.4; }
+        .blog-excerpt { font-size: 0.9rem; color: #64748b; margin-bottom: 20px; flex-grow: 1; }
+        .blog-link { color: var(--accent); font-weight: 600; display: flex; align-items: center; gap: 5px; }
+
+        /* --- CONTACTO & LEAD GEN --- */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .contact-info {
+            background: var(--primary);
+            color: var(--white);
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .contact-info h3 { color: var(--white); margin-bottom: 20px; }
+        .info-item { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; }
+        .info-item i { font-size: 1.5rem; color: var(--accent); }
+        
+        .contact-form { padding: 60px 40px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; }
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: 0.3s;
+            font-family: inherit;
+        }
+        .form-control:focus { border-color: var(--accent); outline: none; }
+        textarea.form-control { resize: vertical; min-height: 120px; }
+
+        /* --- NEWSLETTER --- */
+        .newsletter {
+            background: var(--accent);
+            color: var(--white);
+            padding: 60px 0;
+            text-align: center;
+        }
+        .newsletter h3 { color: var(--white); margin-bottom: 15px; }
+        .newsletter-form {
+            max-width: 500px;
+            margin: 30px auto 0;
+            display: flex;
+            gap: 10px;
+        }
+        .newsletter-input {
+            flex: 1;
+            padding: 15px;
+            border-radius: var(--radius);
+            border: none;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--secondary);
+            color: #94a3b8;
+            padding: 60px 0 20px;
+            font-size: 0.9rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-col h4 { color: var(--white); margin-bottom: 20px; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a:hover { color: var(--accent); }
+        .social-links { display: flex; gap: 15px; }
+        .social-links a { font-size: 1.5rem; }
+
+        /* --- TOAST NOTIFICATION --- */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            margin-left: -125px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 4px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1001;
+            left: 50%;
+            bottom: 30px;
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        #toast.show {
+            visibility: visible;
+            -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+        @keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .menu-toggle { display: block; }
+            .contact-wrapper { grid-template-columns: 1fr; }
+            .newsletter-form { flex-direction: column; }
+            .contact-info { padding: 40px 20px; }
+            .contact-form { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="ph ph-chart-polar"></i>
+                    AION
+                </div>
+                <div class="nav-links">
+                    <a href="#inicio">Inicio</a>
+                    <a href="#servicios">Servicios</a>
+                    <a href="#blog">Recursos</a>
+                    <a href="#contacto">Contacto</a>
+                </div>
+                <div class="menu-toggle">
+                    <i class="ph ph-list"></i>
+                </div>
+                <a href="#contacto" class="btn" style="display: none;">Asesoría Gratis</a> <!-- Hidden on mobile via nav-links logic mostly, just simple fix -->
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <h1>Impulsa el Crecimiento<br>Exponencial de tu Negocio</h1>
+            <p>En AION, transformamos estrategias en resultados. Ayudamos a emprendedores y empresas a optimizar procesos, generar leads y aumentar su facturación.</p>
+            <a href="#contacto" class="btn">Empezar Transformación</a>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="servicios" class="section-padding">
+        <div class="container">
+            <div class="text-center">
+                <h2>Lo Que Ofrecemos</h2>
+                <p style="max-width: 600px; margin: 15px auto 0;">Soluciones integrales diseñadas para cada etapa de tu crecimiento empresarial.</p>
+            </div>
+            
+            <div class="services-grid">
+                <!-- Servicio 1 -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="ph ph-trend-up"></i></div>
+                    <h3>Consultoría Estratégica</h3>
+                    <p>Analizamos tu modelo de negocio actual y detectamos las fugas de dinero y oportunidades de crecimiento.</p>
+                </div>
+                
+                <!-- Servicio 2 -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="ph ph-users-three"></i></div>
+                    <h3>Marketing & Leads</h3>
+                    <p>Estrategias digitales para atraer clientes cualificados. No solo buscamos "likes", buscamos ventas.</p>
+                </div>
+                
+                <!-- Servicio 3 -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="ph ph-lightning"></i></div>
+                    <h3>Automatización</h3>
+                    <p>Implementamos tecnología para que tu negocio funcione incluso cuando tú no estás presente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOG / INFO SECTION (Dynamic) -->
+    <section id="blog" class="section-padding blog-section">
+        <div class="container">
+            <div class="text-center blog-header">
+                <h2>Recursos y Noticias de Negocios</h2>
+                <p>Información que AION selecciona para tu crecimiento.</p>
+            </div>
+
+            <!-- Aquí se inyectan los artículos con JavaScript -->
+            <div class="blog-grid" id="blog-container">
+                <!-- Los artículos aparecerán aquí -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT FORM SECTION -->
+    <section id="contacto" class="section-padding">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 40px;">
+                <h2>Contáctanos</h2>
+                <p>¿Listo para el siguiente nivel? Déjanos tus datos.</p>
+            </div>
+
+            <div class="contact-wrapper">
+                <!-- Left: Contact Info -->
+                <div class="contact-info">
+                    <h3>Hablemos de Negocios</h3>
+                    <p style="margin-bottom: 30px; opacity: 0.9;">Llena el formulario y uno de nuestros consultores senior te contactará en menos de 24 horas.</p>
+                    
+                    <div class="info-item">
+                        <i class="ph ph-envelope-simple"></i>
+                        <span>contacto@aion-empresa.com</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="ph ph-phone-call"></i>
+                        <span>+51 987 654 321</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="ph ph-map-pin"></i>
+                        <span>Centro Empresarial, Oficina 404</span>
+                    </div>
+                </div>
+
+                <!-- Right: Form -->
+                <div class="contact-form">
+                    <form id="mainForm">
+                        <div class="form-group">
+                            <label>Nombre Completo</label>
+                            <input type="text" class="form-control" placeholder="Tu nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Correo Electrónico</label>
+                            <input type="email" class="form-control" placeholder="ejemplo@correo.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Teléfono</label>
+                            <input type="tel" class="form-control" placeholder="Tu número de celular">
+                        </div>
+                        <div class="form-group">
+                            <label>¿Cómo podemos ayudarte?</label>
+                            <textarea class="form-control" placeholder="Cuéntanos brevemente sobre tu negocio..."></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter">
+        <div class="container">
+            <h3>Únete a la comunidad AION</h3>
+            <p>Recibe tips de negocios directamente en tu correo.</p>
+            <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('¡Suscrito correctamente!');">
+                <input type="email" class="newsletter-input" placeholder="Tu mejor correo..." required>
+                <button type="submit" class="btn" style="background: var(--primary);">Suscribirme</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="margin-bottom: 15px;">
+                        <i class="ph ph-chart-polar" style="color: var(--accent);"></i>
+                        <span style="color: var(--white);">AION</span>
+                    </div>
+                    <p>Tu socio estratégico para el crecimiento empresarial sostenible y escalable.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Síguenos</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="ph ph-facebook-logo"></i></a>
+                        <a href="#"><i class="ph ph-instagram-logo"></i></a>
+                        <a href="#"><i class="ph ph-linkedin-logo"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center" style="border-top: 1px solid #334155; padding-top: 20px;">
+                <p>&copy; 2025 AION. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Element -->
+    <div id="toast"><i class="ph ph-check-circle"></i> <span>Mensaje enviado</span></div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // 1. DATA: Aquí puedes AGREGAR o MODIFICAR tus temas de negocio.
+        // Simplemente agrega un nuevo objeto {} dentro de la lista 'articles'.
+        const articles = [
+            {
+                title: "5 Claves para Escalar tu Negocio en 2025",
+                excerpt: "Descubre las estrategias que están utilizando las empresas líderes para duplicar su facturación este año.",
+                image: "https://images.unsplash.com/photo-1553729459-efe14ef6055d?auto=format&fit=crop&q=80&w=600",
+                category: "Estrategia"
+            },
+            {
+                title: "La Importancia de la Digitalización",
+                excerpt: "Si tu negocio no está en internet de manera optimizada, estás perdiendo el 50% de tus clientes potenciales.",
+                image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=600",
+                category: "Tecnología"
+            },
+            {
+                title: "Liderazgo Efectivo para Equipos Remotos",
+                excerpt: "Aprende a gestionar talento humano a distancia sin perder la cultura organizacional de tu empresa.",
+                image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=600",
+                category: "Liderazgo"
+            }
+        ];
+
+        // 2. LOGIC: Función para mostrar los artículos en la página
+        const blogContainer = document.getElementById('blog-container');
+
+        function renderArticles() {
+            blogContainer.innerHTML = '';
+            articles.forEach(article => {
+                const html = `
+                    <div class="blog-card">
+                        <div class="blog-img">
+                            <img src="${article.image}" alt="${article.title}">
+                        </div>
+                        <div class="blog-content">
+                            <span class="blog-tag">${article.category}</span>
+                            <h3 class="blog-title">${article.title}</h3>
+                            <p class="blog-excerpt">${article.excerpt}</p>
+                            <a href="#" class="blog-link">Leer más <i class="ph ph-arrow-right"></i></a>
+                        </div>
+                    </div>
+                `;
+                blogContainer.innerHTML += html;
+            });
+        }
+
+        // Ejecutar la función al cargar
+        renderArticles();
+
+        // 3. FORM HANDLING: Simulación de envío de formulario
+        document.getElementById('mainForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Evita que la página se recargue
+            
+            // Aquí iría el código para conectar con tu backend real
+            // Por ahora, mostramos una notificación de éxito
+            showToast("¡Mensaje enviado! Te contactaremos pronto.");
+            
+            // Limpiar formulario
+            this.reset();
+        });
+
+        // Función para mostrar la notificación flotante (Toast)
+        function showToast(message) {
+            var x = document.getElementById("toast");
+            x.querySelector('span').innerText = message;
+            x.className = "show";
+            setTimeout(function(){ x.className = x.className.replace("show", ""); }, 3000);
+        }
+
+        // 4. MOBILE MENU
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            // Lógica simple para menú móvil si se necesitara expandir
+            alert("Menú móvil desplegado (Versión simplificada)");
+        });
+
+    </script>
+</body>
+</html>
